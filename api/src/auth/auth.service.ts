@@ -9,7 +9,10 @@ import { LoginDto } from './dto/body/login.dto';
 
 @Injectable()
 export class AuthService {
-  constructor(private prisma: PrismaService, private jwtService: JwtService) {}
+  constructor(
+    private prisma: PrismaService,
+    private jwtService: JwtService,
+  ) {}
 
   async validatePassword(pss: string, password: string) {
     return await bcrypt.compare(pss, password);
